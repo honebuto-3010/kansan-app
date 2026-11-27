@@ -17,142 +17,248 @@ a {
 }
 
 /* ============================
-   Appleベース設定
+   ベース設定（うっすら方眼グリッドで換算ページと統一）
 ============================ */
 html, body {
     margin: 0;
     padding: 0;
-    height: 100vh;
-    overflow: hidden; /* スクロール無し */
-    background: #ffffff; /* Apple白 */
+    min-height: 100vh;
+    background-color: #ffffff;
+    /* 換算ページよりさらに淡いオレンジの方眼グリッド */
+    background-image: 
+        linear-gradient(to right, rgba(255, 149, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 149, 0, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
     color: #111;
+    overflow-x: hidden;
 }
 
 /* ============================
-   バブル背景（Notula構造・軽量オレンジ）
+   バブル背景（左側のアクセント）
 ============================ */
 .bg-bubble {
-    position: absolute;
+    position: fixed;
     border-radius: 50%;
-    background: #FF7A00;   /* ← 少し濃いオレンジ */
-    opacity: 0.70;         /* ← 濃さアップ */
-    filter: blur(0.5px);   /* ← 輪郭を少し強める */
+    background: linear-gradient(135deg, #FF9500, #FF6A00);
+    opacity: 0.45; /* カードの文字が読みやすいよう少し上品な透明感に */
     pointer-events: none;
+    z-index: 0;
 }
 
-/* ===== バブル位置（分散＋軽量化） ===== */
-.b1 { width: 180px; height: 180px; left: -10%; bottom: 40px; }
-.b2 { width: 130px; height: 130px; left: 6%;   bottom: 160px; }
-.b3 { width: 110px; height: 110px; left: 18%;  bottom: 280px; }
-.b4 { width: 160px; height: 160px; left: -6%;  bottom: 300px; }
-.b5 { width: 120px; height: 120px; left: 24%;  bottom: 380px; }
-.b6 { width: 100px; height: 100px; left: 30%;  bottom: 400px; }
-.b7 { width: 190px; height: 190px; left: -14%; bottom: -20px; }
+.b1 { width: 180px; height: 180px; left: -10%; bottom: 60px; }
+.b2 { width: 130px; height: 130px; left: 6%;   bottom: 180px; }
+.b3 { width: 110px; height: 110px; left: 18%;  bottom: 300px; }
+.b4 { width: 160px; height: 160px; left: -6%;  bottom: 320px; }
+.b5 { width: 120px; height: 120px; left: 22%;  bottom: 410px; }
+.b6 { width: 90px;  height: 90px;  left: 28%;  bottom: 440px; }
+.b7 { width: 190px; height: 190px; left: -14%; bottom: 0px; }
 
 /* ============================
-   右寄せタイトル（Growth & Ratio構造）
+   右寄せタイトル ＋ ツールカード配置
 ============================ */
 .center-wrapper {
-    position: absolute;
-    right: 4%;
-    top: 34%;
-    text-align: right;
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 56px 20px 110px; /* 下部タブバーと重ならない余白 */
+    box-sizing: border-box;
 }
 
 .app-title {
     margin: 0;
-    padding: 0;
+    text-align: right;
 }
 
 .main-title {
-    font-size: 42px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-}
-
-.sub-title {
-    font-size: 16px;
-    color: #ff7a00;
-    margin-top: -4px;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    color: #1a1a1a;
     display: block;
 }
 
+.sub-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ff7a00;
+    margin-top: 2px;
+    display: block;
+    letter-spacing: 0.04em;
+}
+
 .home-guide {
-    font-size: 14px;
-    color: #777;
-    text-align: right; /* 右寄せの世界観に合わせる */
-    margin-top: 26px;
-    margin-right: 10px;
+    font-size: 13px;
+    color: #666;
+    text-align: right;
+    margin: 22px 2px 14px;
 }
 
 /* ============================
-   Apple純正タブバー（英語＋日本語・オレンジ）
+   5つのツールカード（白すりガラス風）
 ============================ */
+.tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.tool-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 149, 0, 0.25);
+    border-radius: 14px;
+    text-decoration: none;
+    color: #111;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-card:hover {
+    border-color: #ff9500;
+    box-shadow: 0 6px 18px rgba(255, 149, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.tool-card:active {
+    transform: scale(0.97);
+}
+
+/* 5つ目の「黄金比」は横幅いっぱいに広げて特別感を出す */
+.tool-card-wide {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 245, 232, 0.92));
+    border-color: rgba(255, 149, 0, 0.40);
+}
+
+.tool-card-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.tool-card-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tool-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.tool-name small {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ff7a00;
+    margin-left: 4px;
+}
+
+.tool-unit {
+    font-size: 11px;
+    color: #777;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* ============================
-   タブバー（アイコン＋日本語のみ）
+   タブバー（Apple純正フロストガラス風）
 ============================ */
 .tabbar {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background: #ffffff;
-    border-top: 2px solid #ff9500;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 149, 0, 0.35);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+    padding-bottom: env(safe-area-inset-bottom);
     z-index: 10;
 }
 
 .tabbar ul {
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
-    display: flex;
-    justify-content: space-evenly;
+    max-width: 600px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     list-style: none;
-    flex-wrap: nowrap; /* ← トップページは折り返し無し */
 }
 
-/* 各タブの構造（アイコン＋日本語） */
 .tabbar li a {
     display: flex;
-    flex-direction: column; /* アイコン → 日本語の縦並び */
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 14px 0;
+    padding: 10px 2px;
     text-decoration: none;
+    position: relative;
+    transition: transform 0.15s ease;
 }
 
-/* アイコン */
+.tabbar li a:active {
+    transform: scale(0.94);
+}
+
 .nav-icon {
-    width: 22px;   /* Apple純正に近いサイズ */
+    width: 22px;
     height: 22px;
-    margin-bottom: 4px;
-    opacity: 0.92; /* 少し柔らかく */
+    margin-bottom: 3px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* 日本語ラベル */
 .nav-ja {
-    font-size: 13px;
-    color: #222;
+    font-size: 11px;
+    color: #333;
     font-weight: 600;
+    white-space: nowrap;
 }
 
-/* ホバー時（オレンジ強調） */
-.tabbar li a:hover .nav-ja {
-    color: #e68600;
-}
-
-.tabbar li a:hover .nav-icon {
-    opacity: 1;
-}
-
-/* active（現在ページ） */
+/* ホバー・アクティブ時のオレンジ強調 */
+.tabbar li a:hover .nav-ja,
 .tabbar li a.active .nav-ja {
-    color: #FF9500; /* Apple純正オレンジ */
+    color: #ff7a00;
     font-weight: 700;
 }
 
+.tabbar li a:hover .nav-icon,
 .tabbar li a.active .nav-icon {
-    display: none; /* ← 現在ページはアイコン非表示 */
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+/* アクティブページの上部にオレンジのインジケーター線を表示 */
+.tabbar li a.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 3px;
+    background: #ff7a00;
+    border-radius: 0 0 3px 3px;
+}
+
+/* スマホ幅（〜390px）でのタイトルサイズ微調整 */
+@media (max-width: 390px) {
+    .main-title {
+        font-size: 32px;
+    }
+    .tool-card {
+        padding: 12px 10px;
+    }
 }
 
 
@@ -191,8 +297,8 @@ html, body {
 }
 
 @media (max-width: 599px) {
-
-      .tabbar {
+    
+    .tabbar {
         bottom: 24px;
     }
     .tabbar li a {
@@ -236,6 +342,7 @@ html, body {
         opacity: 0.20;
     }
 }
+
 @media (max-width: 599px) {
     .b1 { bottom: 300px; }
     .b2 { bottom: 100px; }
