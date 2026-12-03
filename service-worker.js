@@ -2,7 +2,7 @@
 // Mutare Unitatem - Service Worker
 // ============================
 
-const CACHE_NAME = "unitatem-cache-v3";
+const CACHE_NAME = "unitatem-cache-v4";
 
 // キャッシュするファイル
 const urlsToCache = [
