@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>mutare unitatem</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/180-icon.png">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+    <!-- 左バブル（Notula構造） -->
+    <div class="bg-bubble b1"></div>
+    <div class="bg-bubble b2"></div>
+    <div class="bg-bubble b3"></div>
+    <div class="bg-bubble b4"></div>
+    <div class="bg-bubble b5"></div>
+    <div class="bg-bubble b6"></div>
+    <div class="bg-bubble b7"></div>
+
+    <!-- 右寄せタイトル ＋ 5つのツールカード -->
+    <section class="center-wrapper">
+        <h1 class="app-title">
+            <span class="main-title">Mutare Unitatem</span>
+            <span class="sub-title">Measurement Tools</span>
+        </h1>
+
+        <p class="home-guide">換算するものを選んでください</p>
+
+        <!-- ▼ 追加：方眼ノートの上に浮かぶ5つのツールカード ▼ -->
+        <div class="tool-grid">
+            <a href="pages/length.html" class="tool-card">
+                <img src="images/icon_000121_64.png" alt="" class="tool-card-icon">
+                <div class="tool-card-text">
+                    <span class="tool-name">長さ</span>
+                    <span class="tool-unit">mm / cm / m / inch</span>
+                </div>
+            </a>
+
+            <a href="pages/weight.html" class="tool-card">
+                <img src="images/icon_144531_64.png" alt="" class="tool-card-icon">
+                <div class="tool-card-text">
+                    <span class="tool-name">重さ</span>
+                    <span class="tool-unit">g / kg / oz / lb</span>
+                </div>
+            </a>
+
+            <a href="pages/capacity.html" class="tool-card">
+                <img src="images/icon_121911_64.png" alt="" class="tool-card-icon">
+                <div class="tool-card-text">
+                    <span class="tool-name">容量</span>
+                    <span class="tool-unit">ml / L / cup / oz</span>
+                </div>
+            </a>
+
+            <a href="pages/screen.html" class="tool-card">
+                <img src="images/icon_109921_64.png" alt="" class="tool-card-icon">
+                <div class="tool-card-text">
+                    <span class="tool-name">画面サイズ</span>
+                    <span class="tool-unit">px / pt / rem / inch</span>
+                </div>
+            </a>
+
+            <a href="pages/golden.html" class="tool-card tool-card-wide">
+                <img src="images/icon_134021_64.png" alt="" class="tool-card-icon">
+                <div class="tool-card-text">
+                    <span class="tool-name">黄金比 <small>Golden Ratio</small></span>
+                    <span class="tool-unit">1 : 1.618 デザイン・比率計算</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./service-worker.js");
+        }
+    </script>
+
+
+</body>
+
+</html>
